@@ -15,6 +15,7 @@ from src import movinet_veto
 from src.data.preprocess import sliding_windows
 from src.data.transforms import eval_transform
 from src.models.cnn_lstm import CNNLSTM, MobileNetBiLSTM, ResNet50BiLSTMAttention, TwoStreamBiLSTMAttention
+from src.models.light import DEFAULTS as LIGHT_DEFAULTS
 from src.utils.config import load_config, project_root
 from src.utils.viz import plot_attention
 
@@ -163,67 +164,31 @@ def load_detector(checkpoint: str | Path, cfg: dict | None = None):
     if 'module.new_fc.weight' in ckpt or 'new_fc.weight' in ckpt:
         from src.models.tsm import load_tsm
         return load_tsm(ckpt, cfg, device)
-    # X3D checkpoints produced by the realtime ablation notebook carry a
-    # `chosen_config` record rather than the CNN-LSTM config.
+    # Clip models (R(2+1)D, X3D, MoViNet, TSM-MobileNetV2) from the ablation
+    # notebook or src/research/train_light.py carry a `chosen_config` record
+    # (model, frames, size, threshold) rather than the CNN-LSTM config.
     chosen = ckpt.get("chosen_config")
-    if chosen and chosen.get("model") == "r2plus1d_18":
-        from torchvision.models.video import r2plus1d_18
+    if chosen and chosen.get("model") in LIGHT_DEFAULTS:
+        from src.models.light import build
 
-        class R2Plus1DDetector(torch.nn.Module):
-            def __init__(self):
-                super().__init__()
-                self.backbone = r2plus1d_18(weights=None)
-                self.backbone.fc = torch.nn.Sequential(
-                    torch.nn.Dropout(0.5), torch.nn.Linear(512, 2)
-                )
-
-            def forward(self, frames):
-                return self.backbone(frames.permute(0, 2, 1, 3, 4).contiguous()), None
-
-        model = R2Plus1DDetector().to(device)
-        model.load_state_dict(ckpt["model"])
-        out_cfg = dict(cfg or {})
-        out_cfg["data"] = dict(out_cfg.get("data", {}))
-        out_cfg["data"].update(classes=["non_violence", "violence"], image_size=224, num_frames=chosen.get("frames", 32))
-        out_cfg["model_type"] = "r2plus1d_18"
-        out_cfg["infer"] = dict(out_cfg.get("infer", {}))
-        out_cfg["infer"].update(window_frames=chosen.get("frames", 32), threshold=chosen.get("threshold", 0.5))
-        return model.eval(), out_cfg, device
-
-    if chosen and chosen.get("model") == "x3d_m":
+        arch = chosen["model"]
+        # Checkpoints made before `frames`/`size` were saved: the deployed
+        # R(2+1)D used 32 frames at 224 px, X3D 16 frames.
+        frames = int(chosen.get("frames", 32 if arch == "r2plus1d_18" else LIGHT_DEFAULTS[arch][0]))
+        size = int(chosen.get("size", 224 if arch in ("r2plus1d_18", "x3d_m") else LIGHT_DEFAULTS[arch][1]))
         try:
-            from pytorchvideo.models.hub import x3d_m
+            model = build(arch, pretrained=False, frames=frames).to(device)
         except ImportError as exc:
-            raise RuntimeError(
-                "X3D model cần pytorchvideo. Cài bằng: pip install pytorchvideo"
-            ) from exc
-
-        class X3DDetector(torch.nn.Module):
-            def __init__(self):
-                super().__init__()
-                self.backbone = x3d_m(pretrained=False)
-                # The supplied checkpoint was trained with Dropout + Linear
-                # at the final projection, whereas the stock X3D head is a
-                # single Linear layer.
-                self.backbone.blocks[5].proj = torch.nn.Sequential(
-                    torch.nn.Dropout(0.5), torch.nn.Linear(2048, 2)
-                )
-
-            def forward(self, frames):
-                # Project tensors are (B,T,C,H,W); X3D expects (B,C,T,H,W).
-                logits = self.backbone(frames.permute(0, 2, 1, 3, 4).contiguous())
-                return logits, None
-
-        model = X3DDetector().to(device)
+            raise RuntimeError(f"{arch} cần thư viện chưa cài ({exc}); xem requirements.txt") from exc
         model.load_state_dict(ckpt["model"])
         out_cfg = dict(cfg or {})
         out_cfg["data"] = dict(out_cfg.get("data", {}))
-        out_cfg["data"].update(classes=["non_violence", "violence"], image_size=224, num_frames=chosen.get("frames", 16))
-        out_cfg["model_type"] = "x3d_m"
+        out_cfg["data"].update(classes=["non_violence", "violence"], image_size=size, num_frames=frames)
+        out_cfg["model_type"] = arch
         out_cfg["infer"] = dict(out_cfg.get("infer", {}))
-        out_cfg["infer"].update(window_frames=chosen.get("frames", 16), threshold=chosen.get("threshold", 0.4))
-        model.eval()
-        return model, out_cfg, device
+        out_cfg["infer"].update(window_frames=frames,
+                                threshold=chosen.get("threshold", 0.4 if arch == "x3d_m" else 0.5))
+        return model.eval(), out_cfg, device
 
     cfg = ckpt.get("cfg", cfg)
     if cfg is None:
@@ -436,7 +401,7 @@ def run_inference_frames(
         # a person is in frame (more pixels on the action) and the full frame
         # otherwise.
         scored = clip
-        if boxes and cfg.get("model_type") not in {"x3d_m", "r2plus1d_18", "videomae", "cuenet", "tsm"}:
+        if boxes and cfg.get("model_type") not in {*LIGHT_DEFAULTS, "videomae", "cuenet", "tsm"}:
             cropped = crop_person_clip(clip, boxes)
             if cropped is not clip:
                 scored = cropped
@@ -446,7 +411,7 @@ def run_inference_frames(
             other_model, other_cfg, other_device = secondary_detector
             other_window = other_cfg["infer"].get("window_frames", other_cfg["data"]["num_frames"])
             other_clip = list(frames[-other_window:]) if len(frames) >= other_window else _sample_clip(frames, other_window)
-            if boxes and other_cfg.get("model_type") not in {"x3d_m", "r2plus1d_18"}:
+            if boxes and other_cfg.get("model_type") not in LIGHT_DEFAULTS:
                 other_clip = crop_person_clip(other_clip, boxes)
             other_prob, _, _ = _score(other_clip, other_model, other_cfg, other_device)
             model_probs["secondary"] = other_prob
@@ -454,7 +419,7 @@ def run_inference_frames(
             non_prob = 1.0 - violence_prob
         # Second opinion only while a ResNet score is uncertain. X3D already
         # has its own threshold and should not be pulled down by MoViNet.
-        if with_movinet and cfg.get("model_type") not in {"x3d_m", "r2plus1d_18", "tsm"} and threshold <= violence_prob < 0.8:
+        if with_movinet and cfg.get("model_type") not in {*LIGHT_DEFAULTS, "tsm"} and threshold <= violence_prob < 0.8:
             movinet_prob = movinet_veto.score(frames)
     # A close-up of a person looks like the fight clips this model was trained
     # on, so a seated webcam user can score near 100% violence. No real strike
@@ -490,6 +455,87 @@ def run_inference_frames(
     }
 
 
+def app_stride(n_frames: int, window: int, base_stride: int, max_windows: int = 32) -> int:
+    """Stride the upload page uses. A long video at stride 8 is hundreds of
+    passes on CPU, so the stride widens to keep about `max_windows` windows."""
+    if n_frames > window and (n_frames - window) // base_stride + 1 > max_windows:
+        return max(base_stride, int(np.ceil((n_frames - window) / (max_windows - 1))))
+    return base_stride
+
+
+@torch.no_grad()
+def iter_window_probs(model, cfg: dict, device: torch.device, video_path: str | Path,
+                      stride: int, batch_size: int = 8, max_side: int = 480):
+    """Yield (first_frame, last_frame + 1, violence_prob) for every window.
+
+    Same windows (sliding_windows) and preprocessing as run_inference, but the
+    video is decoded once in order and only the current window stays in
+    memory, so an hour-long recording can be scored at a fixed stride.
+    """
+    window = int(cfg["infer"].get("window_frames", cfg["data"]["num_frames"]))
+    use_diff = bool(cfg.get("data", {}).get("frame_diff"))
+    transform = getattr(model, "clip_transform", None) or eval_transform(
+        cfg["data"]["image_size"], x3d=cfg.get("model_type") == "x3d_m")
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise RuntimeError(f"Cannot open video: {video_path}")
+
+    raw: list[np.ndarray] = []   # current window, RGB at <= max_side (frame-diff models)
+    prepared: list[torch.Tensor] = []
+    pending: list[tuple[int, int, torch.Tensor]] = []
+
+    def window_tensor(idx_in_buffer):
+        if use_diff:
+            return transform(_window_frame_diffs([raw[i] for i in idx_in_buffer]))
+        return torch.stack([prepared[i] for i in idx_in_buffer], dim=0)
+
+    def flush():
+        batch = torch.stack([t for _, _, t in pending]).to(device)
+        logits, _ = model(batch)
+        out = [(s, e, float(_as_probs(logits[b:b + 1])[1].item())) for b, (s, e, _) in enumerate(pending)]
+        pending.clear()
+        return out
+
+    n = 0
+    last_start = None
+    try:
+        while True:
+            ok, bgr = cap.read()
+            if not ok:
+                break
+            frame = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+            h, w = frame.shape[:2]
+            if max(h, w) > max_side:
+                s = max_side / max(h, w)
+                frame = cv2.resize(frame, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_AREA)
+            if use_diff:
+                raw.append(frame)
+            else:
+                prepared.append(transform([frame])[0])
+            n += 1
+            if len(raw) > window:
+                raw.pop(0)
+            if len(prepared) > window:
+                prepared.pop(0)
+            start = n - window
+            if start >= 0 and start % stride == 0:
+                pending.append((start, n, window_tensor(range(window))))
+                last_start = start
+                if len(pending) >= batch_size:
+                    yield from flush()
+    finally:
+        cap.release()
+    if n == 0:
+        raise RuntimeError(f"Empty video: {video_path}")
+    if last_start is None:
+        # Shorter than one window: pad by repeating frames, as sliding_windows does.
+        pending.append((0, n, window_tensor([int(i) for i in sliding_windows(n, window, stride)[0]])))
+    elif last_start != n - window:
+        pending.append((n - window, n, window_tensor(range(window))))
+    if pending:
+        yield from flush()
+
+
 @torch.no_grad()
 def run_inference(
     model,
@@ -509,13 +555,7 @@ def run_inference(
         )
     window = cfg["infer"].get("window_frames", cfg["data"]["num_frames"])
     base_stride = max(1, int(cfg["infer"].get("stride", max(1, window // 2))))
-    stride = base_stride
-    # A long video at stride 8 is hundreds of ResNet50 passes on CPU. Widen
-    # the stride so an upload stays around a few dozen windows.
-    if n_frames > window:
-        rough = (n_frames - window) // base_stride + 1
-        if rough > 32:
-            stride = max(base_stride, int(np.ceil((n_frames - window) / 31)))
+    stride = app_stride(n_frames, window, base_stride)
     threshold = cfg["infer"].get("threshold", 0.5)
     transform = getattr(model, "clip_transform", None) or eval_transform(cfg["data"]["image_size"], x3d=cfg.get("model_type") == "x3d_m")
     windows = sliding_windows(n_frames, window, stride)

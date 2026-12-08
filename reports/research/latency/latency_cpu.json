@@ -1,0 +1,131 @@
+{
+  "label": "cpu",
+  "server_crashed": true,
+  "video": "C:/Users/ASUS/AppData/Local/Temp/claude/715a67560fe5fbf8/548c0b4d-fd09-41a8-ab89-42cbcfae5015/scratchpad/latency/stream.mp4",
+  "checkpoint": "C:\\Users\\ASUS\\Downloads\\violence-detection\\violence-detection\\checkpoints\\final_best.pt",
+  "device": "cpu",
+  "window_frames": 32,
+  "requests": 11,
+  "errors": 1,
+  "request_ms_p50": 2360,
+  "request_ms_p95": 2884,
+  "server_ms_p50": 2317,
+  "updates_per_s": 0.11,
+  "target_updates_per_s": 4.55,
+  "skipped_share": 0.964,
+  "alarm_latency_s": [
+    null,
+    null
+  ],
+  "alarms_shown_at_s": [],
+  "records": [
+    {
+      "first": 1,
+      "sent": 1.3218188000009832,
+      "received": 3.766139400000611,
+      "status": 200,
+      "prob": 0.04000668227672577,
+      "threshold": 0.5,
+      "server_ms": 2405
+    },
+    {
+      "first": 67,
+      "sent": 3.969058500000756,
+      "received": 6.69287230000009,
+      "status": 200,
+      "prob": 0.2268831580877304,
+      "threshold": 0.5,
+      "server_ms": 2688
+    },
+    {
+      "first": 138,
+      "sent": 6.837793300001067,
+      "received": 9.274044100000538,
+      "status": 200,
+      "prob": 0.03683414310216904,
+      "threshold": 0.5,
+      "server_ms": 2394
+    },
+    {
+      "first": 205,
+      "sent": 9.483500800000911,
+      "received": 11.823288300000058,
+      "status": 200,
+      "prob": 0.11021075397729874,
+      "threshold": 0.5,
+      "server_ms": 2304
+    },
+    {
+      "first": 265,
+      "sent": 11.909891799999968,
+      "received": 14.154132200001186,
+      "status": 200,
+      "prob": 0.11955471336841583,
+      "threshold": 0.5,
+      "server_ms": 2209
+    },
+    {
+      "first": 326,
+      "sent": 14.335834100000284,
+      "received": 16.600811399999657,
+      "status": 200,
+      "prob": 0.33245036005973816,
+      "threshold": 0.5,
+      "server_ms": 2227
+    },
+    {
+      "first": 387,
+      "sent": 16.762402700000166,
+      "received": 19.040513300000384,
+      "status": 200,
+      "prob": 0.09761270135641098,
+      "threshold": 0.5,
+      "server_ms": 2235
+    },
+    {
+      "first": 447,
+      "sent": 19.190017299999454,
+      "received": 21.550320600001214,
+      "status": 200,
+      "prob": 0.2,
+      "threshold": 0.5,
+      "server_ms": 2317
+    },
+    {
+      "first": 508,
+      "sent": 21.618410400000357,
+      "received": 23.947236600000906,
+      "status": 200,
+      "prob": 0.05777367576956749,
+      "threshold": 0.5,
+      "server_ms": 2287
+    },
+    {
+      "first": 569,
+      "sent": 24.046410700000706,
+      "received": 26.836421600000904,
+      "status": 200,
+      "prob": 0.04511123523116112,
+      "threshold": 0.5,
+      "server_ms": 2732
+    },
+    {
+      "first": 640,
+      "sent": 26.912326400000893,
+      "received": 29.890838299999814,
+      "status": 200,
+      "prob": 0.41676604747772217,
+      "threshold": 0.5,
+      "server_ms": 2907
+    },
+    {
+      "first": 717,
+      "sent": 29.997825000000375,
+      "received": 31.76438600000074,
+      "status": "error: ConnectionError",
+      "prob": null,
+      "threshold": null,
+      "server_ms": null
+    }
+  ]
+}

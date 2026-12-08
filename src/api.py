@@ -368,6 +368,8 @@ def health() -> dict:
         "webcam_ensemble": "mean_50_50" if webcam_ensemble else "single",
         "webcam_error": _webcam_model_error,
         "webcam_mode": webcam_mode,
+        "webcam_device": str(_webcam_device) if _webcam_device is not None else None,
+        "webcam_window_frames": (_webcam_cfg or {}).get("infer", {}).get("window_frames"),
         "webcam_movinet_veto": movinet_veto.get_model() is not None,
         "webcam_movinet_error": movinet_veto.error(),
         "db": str(root / "data" / "history.db"),

@@ -42,3 +42,4 @@ Ultralytics/
 # MoViNet-A0 + VD-MIL head (CC BY-NC 4.0, roggerfq/violence-detection-mil)
 !checkpoints/movinet_a0_stream.pth
 !checkpoints/movinet_vdmil_head.pt
+certs/

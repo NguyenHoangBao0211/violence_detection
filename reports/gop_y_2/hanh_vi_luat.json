@@ -1,0 +1,314 @@
+{
+ "n_video": 26,
+ "minutes": 21.955499999999994,
+ "median_dur_s": 27.5,
+ "windows": 786,
+ "rules": {
+  "Đa số (hiện hành)": {
+   "violent_videos": 8,
+   "segments": 19,
+   "segments_per_hour": 51.923208307713345,
+   "single_window_segments": 1,
+   "flagged_fraction_of_time": 0.1615328346114609,
+   "agree_with_majority": 26,
+   "only_majority_violent": 0,
+   "only_rule_violent": 0,
+   "kappa_vs_majority": 1.0
+  },
+  "k = 5 liên tiếp, τ = 0,8": {
+   "violent_videos": 8,
+   "segments": 14,
+   "segments_per_hour": 38.25920612147299,
+   "single_window_segments": 0,
+   "flagged_fraction_of_time": 0.10892568129048993,
+   "agree_with_majority": 22,
+   "only_majority_violent": 2,
+   "only_rule_violent": 2,
+   "kappa_vs_majority": 0.638888888888889
+  },
+  "Max, τ = 0,9": {
+   "violent_videos": 17,
+   "segments": 61,
+   "segments_per_hour": 166.7008266721323,
+   "single_window_segments": 23,
+   "flagged_fraction_of_time": 0.1082354809064926,
+   "agree_with_majority": 17,
+   "only_majority_violent": 0,
+   "only_rule_violent": 9,
+   "kappa_vs_majority": 0.38095238095238093
+  },
+  "Trung bình có trọng số, τ = 0,5": {
+   "violent_videos": 18,
+   "segments": 49,
+   "segments_per_hour": 133.90722142515546,
+   "single_window_segments": 9,
+   "flagged_fraction_of_time": 0.22429508360073694,
+   "agree_with_majority": 16,
+   "only_majority_violent": 0,
+   "only_rule_violent": 10,
+   "kappa_vs_majority": 0.32989690721649484
+  }
+ },
+ "per_video": [
+  {
+   "video": "16.mp4",
+   "dur_s": 5.3,
+   "n_windows": 19,
+   "p_max": 0.986,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "17.mp4",
+   "dur_s": 7.9,
+   "n_windows": 29,
+   "p_max": 0.958,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "24.mp4",
+   "dur_s": 5.5,
+   "n_windows": 20,
+   "p_max": 0.959,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "35.mp4",
+   "dur_s": 5.7,
+   "n_windows": 21,
+   "p_max": 0.864,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "WIN_20261001_20_48_19_Pro.mp4",
+   "dur_s": 256.2,
+   "n_windows": 32,
+   "p_max": 0.059,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "WIN_20261001_21_23_03_Pro.mp4",
+   "dur_s": 240.5,
+   "n_windows": 32,
+   "p_max": 0.994,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "20261008-1626-03.3746367.mp4",
+   "dur_s": 27.5,
+   "n_windows": 31,
+   "p_max": 0.027,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "Screen Recording 2026-10-08 232727.mp4",
+   "dur_s": 27.5,
+   "n_windows": 31,
+   "p_max": 0.027,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "KhongBaoLuc.mp4",
+   "dur_s": 22.2,
+   "n_windows": 32,
+   "p_max": 0.187,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "BaoLuc1.mp4",
+   "dur_s": 30.1,
+   "n_windows": 32,
+   "p_max": 0.998,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "Baoluc2.mp4",
+   "dur_s": 19.3,
+   "n_windows": 31,
+   "p_max": 0.999,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "20261008-1623-02.8827499.mp4",
+   "dur_s": 20.7,
+   "n_windows": 31,
+   "p_max": 0.32,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "tiktok_7597025540695969044.mp4",
+   "dur_s": 144.0,
+   "n_windows": 32,
+   "p_max": 0.382,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "tiktok_7692937447541345566.mp4",
+   "dur_s": 64.2,
+   "n_windows": 32,
+   "p_max": 0.938,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "tiktok_7603187178297888030.mp4",
+   "dur_s": 60.8,
+   "n_windows": 32,
+   "p_max": 0.551,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "tiktok_7669820132905995553.mp4",
+   "dur_s": 34.4,
+   "n_windows": 32,
+   "p_max": 0.973,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "tiktok_7643120842745957646.mp4",
+   "dur_s": 60.5,
+   "n_windows": 32,
+   "p_max": 0.791,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 0,
+   "Trung bình có trọng số, τ = 0,5": 0
+  },
+  {
+   "video": "tiktok_7675275561916189983.mp4",
+   "dur_s": 62.2,
+   "n_windows": 32,
+   "p_max": 0.942,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "tiktok_7650482219085040928.mp4",
+   "dur_s": 8.8,
+   "n_windows": 30,
+   "p_max": 0.931,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "tiktok_7626112891996916995.mp4",
+   "dur_s": 21.5,
+   "n_windows": 32,
+   "p_max": 0.986,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "tiktok_7524854883548204310.mp4",
+   "dur_s": 21.0,
+   "n_windows": 31,
+   "p_max": 0.972,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "tiktok_7679854654557080852.mp4",
+   "dur_s": 31.9,
+   "n_windows": 32,
+   "p_max": 0.994,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 0,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "BaoLuc3.mp4",
+   "dur_s": 22.4,
+   "n_windows": 32,
+   "p_max": 0.984,
+   "Đa số (hiện hành)": 0,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "Danhnhau5.mp4",
+   "dur_s": 68.4,
+   "n_windows": 32,
+   "p_max": 0.991,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "Download (1).mp4",
+   "dur_s": 22.0,
+   "n_windows": 32,
+   "p_max": 0.993,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  },
+  {
+   "video": "Download.mp4",
+   "dur_s": 27.1,
+   "n_windows": 32,
+   "p_max": 0.989,
+   "Đa số (hiện hành)": 1,
+   "k = 5 liên tiếp, τ = 0,8": 1,
+   "Max, τ = 0,9": 1,
+   "Trung bình có trọng số, τ = 0,5": 1
+  }
+ ]
+}

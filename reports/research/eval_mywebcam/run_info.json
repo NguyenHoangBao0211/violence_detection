@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-05T06:28:52+00:00",
+  "git": {
+    "commit": "5b70b56fc6c4c5bbd8580c4eee4f0a7c6b30820a",
+    "dirty": true
+  },
+  "python": "3.13.9",
+  "torch": "2.14.1+cu126",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "checkpoints": {
+    "checkpoints\\base_best.pt": "76cc27ae1eee77b43c7380a2b60b8176ae0d3b05410a057e89ee617ca42e3f19"
+  },
+  "manifest": {
+    "path": "C:\\Users\\ASUS\\Documents\\KhoaLuanTotNghiep\\DataWebCam\\manifest_eval.csv",
+    "sha256": "9e249affbfb1b1b32bdec7089b47c5b5b37e340a3ca1aa919ad6edfeefb2d69d"
+  },
+  "split": "test",
+  "stride": "app",
+  "n_videos": 575
+}

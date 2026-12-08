@@ -1,0 +1,88 @@
+{
+  "checkpoints/base_best.pt": {
+    "model_type": "mobilenet_v2",
+    "frames": 16,
+    "size": 224,
+    "params_million": 16.4,
+    "gflops_per_window": 9.6,
+    "cpu_ms_per_window": 240.5,
+    "windows_per_second": 4.16
+  },
+  "checkpoints/final_best.pt": {
+    "model_type": "r2plus1d_18",
+    "frames": 32,
+    "size": 224,
+    "params_million": 31.3,
+    "gflops_per_window": 648.3,
+    "cpu_ms_per_window": 4091.9,
+    "windows_per_second": 0.24
+  },
+  "checkpoints/final_x3d_realtime.pt": {
+    "model_type": "x3d_m",
+    "frames": 16,
+    "size": 224,
+    "params_million": 2.98,
+    "gflops_per_window": 9.5,
+    "cpu_ms_per_window": 256.2,
+    "windows_per_second": 3.9
+  },
+  "r2plus1d_18@112x32": {
+    "model_type": "r2plus1d_18",
+    "frames": 32,
+    "size": 112,
+    "params_million": 31.3,
+    "gflops_per_window": 162.1,
+    "cpu_ms_per_window": 1027.7,
+    "windows_per_second": 0.97
+  },
+  "r2plus1d_18@112x16": {
+    "model_type": "r2plus1d_18",
+    "frames": 16,
+    "size": 112,
+    "params_million": 31.3,
+    "gflops_per_window": 81.0,
+    "cpu_ms_per_window": 508.2,
+    "windows_per_second": 1.97
+  },
+  "x3d_m@224x16": {
+    "model_type": "x3d_m",
+    "frames": 16,
+    "size": 224,
+    "params_million": 2.98,
+    "gflops_per_window": 9.5,
+    "cpu_ms_per_window": 263.0,
+    "windows_per_second": 3.8
+  },
+  "movinet_a0@172x16": {
+    "model_type": "movinet_a0",
+    "frames": 16,
+    "size": 172,
+    "params_million": 1.89,
+    "gflops_per_window": 1.4,
+    "cpu_ms_per_window": 54.8,
+    "windows_per_second": 18.26
+  },
+  "movinet_a0@172x8": {
+    "model_type": "movinet_a0",
+    "frames": 8,
+    "size": 172,
+    "params_million": 1.89,
+    "gflops_per_window": 0.7,
+    "cpu_ms_per_window": 26.6,
+    "windows_per_second": 37.55
+  },
+  "tsm_mobilenet_v2@224x8": {
+    "model_type": "tsm_mobilenet_v2",
+    "frames": 8,
+    "size": 224,
+    "params_million": 2.23,
+    "gflops_per_window": 4.8,
+    "cpu_ms_per_window": 88.4,
+    "windows_per_second": 11.32
+  },
+  "_machine": {
+    "torch": "2.14.1+cu126",
+    "threads": 2,
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD"
+  }
+}

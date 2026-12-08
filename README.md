@@ -158,6 +158,59 @@ run_web.bat                          Khởi động web trên Windows
 
 Luồng train local/pipeline demo cũ đã được gỡ; huấn luyện và đánh giá dataset thực hiện trong notebook Kaggle.
 
+## 6. Thí nghiệm theo góp ý phản biện
+
+Hai checkpoint đang triển khai: `checkpoints/base_best.pt` (tải lên, MobileNetV2–BiLSTM–Attention) và
+`checkpoints/final_best.pt` (camera, R(2+1)D-18, 32 khung 224 px). Mọi script ghi commit git, SHA-256 của
+checkpoint và manifest, và dự đoán của từng mẫu, nên mỗi con số trong bài đều truy được nguồn.
+R(2+1)D-18 rất chậm trên CPU; khi chạy trên nhiều video, hãy dùng GPU (Kaggle T4 hoặc máy có CUDA).
+
+### 6.1 Tập test độc lập theo phiên, người và địa điểm
+
+1. Quay các phiên mới. Lập `data/field/clips.csv` gồm `path,label,session_id,persons,location`
+   (`persons` là mã người, cách nhau bởi `;`, ví dụ `P03;P04`).
+2. Chia tập. Người và phòng đã có trong MyWebcam phải khai báo là "đã thấy" để không vào test:
+   `python -m src.research.group_split data/field/clips.csv --test-locations L3,L4 --seen-persons P01,P02 --seen-locations L1`
+   Lệnh ghi `split.csv` và `split_report.json`, và dừng nếu một phiên, người, địa điểm hoặc tệp
+   trùng SHA-256 nằm ở cả train và test. Có thể kiểm tra lại bất cứ lúc nào bằng `--check`.
+3. Chạy cả hai checkpoint trên cùng tập test:
+   `python -m src.research.eval_checkpoints data/field/split.csv --checkpoint checkpoints/base_best.pt checkpoints/final_best.pt`
+   Kết quả nằm trong `reports/research/eval_split/`: `window_predictions.csv`, `video_predictions.csv`,
+   `run_info.json`, và `report.md` (KTC Wilson, KTC F1 bootstrap theo nhóm, McNemar, kết quả theo địa điểm
+   và theo phiên). Lệnh này cũng chạy được trên `manifest_resolved.csv` của notebook để dựng lại tập test
+   749 video công khai. Thêm `--stride app` nếu muốn dùng bước trượt giãn như trang tải lên.
+
+### 6.2 Luật tổng hợp trên video dài có mốc sự kiện
+
+1. Hai người gán nhãn độc lập bằng `reports/label_review/annotate_events.html` (mở trực tiếp trong trình
+   duyệt; video không rời máy). Mỗi người xuất một `annotations_<mã>.csv`; gộp hai tệp thành một CSV.
+2. Chấm mọi cửa sổ của các video dài (bước 8 khung). Cột `split` (`val`/`test`) là tùy chọn:
+   `python -m src.research.eval_checkpoints data/long/manifest.csv --split all --checkpoint checkpoints/base_best.pt checkpoints/final_best.pt --out reports/research/long`
+3. So sánh bốn luật (đa số, k cửa sổ liên tiếp, max, trung bình có trọng số):
+   `python -m src.research.temporal_rules reports/research/long --annotations data/long/annotations.csv --checkpoint base_best.pt`
+   Báo cáo gồm kappa Cohen giữa hai người gán nhãn, recall/precision/F1 theo sự kiện, cảnh báo sai mỗi giờ,
+   độ trễ phát hiện, F1 theo giây, và ΔF1 so với luật đa số (bootstrap theo nhóm). Tham số được chọn trên
+   video `val`; nếu không có cột `split` thì dùng kiểm định chéo theo nhóm.
+
+### 6.3 Cảnh báo sai mỗi giờ trên webcam không có bạo lực
+
+Quay 1–2 giờ sinh hoạt bình thường trước camera (đi lại, ngồi, vẫy tay, nhiều người, bật/tắt đèn):
+`python record_webcam.py --output data/calm/calm_01.mp4 --seconds 3600 --fps 30`
+(file `.json` đi kèm ghi thời lượng thực tế). Sau đó phát lại bằng đúng logic của trang Camera:
+`python -m src.research.false_alarms replay data/calm/*.mp4`
+Hoặc mở trang Camera suốt buổi quay rồi đếm sự kiện đã lưu:
+`python -m src.research.false_alarms history --start 2026-12-06T09:00 --end 2026-12-06T11:00`
+Kết quả có KTC Poisson chính xác. Không có cảnh báo nào trong T giờ chỉ cho phép kết luận tỷ lệ < ~3/T mỗi giờ.
+
+### 6.4 Mô hình nhẹ hơn cho luồng webcam
+
+`src/models/light.py` gồm R(2+1)D-18 (112 px, trọng số Kinetics), X3D-M, MoViNet-A0 và TSM-MobileNetV2.
+Huấn luyện trên GPU, dùng cùng manifest chia theo nhóm:
+`python -m src.research.train_light manifest_resolved.csv --arch r2plus1d_18 --size 112 --frames 16`
+Checkpoint mang sẵn `chosen_config`, nên `src.infer`, trang web và `eval_checkpoints` nạp được ngay.
+Đo chi phí (kể cả kiến trúc chưa huấn luyện):
+`python -m src.research.benchmark --threads 2 --checkpoint checkpoints/base_best.pt checkpoints/final_best.pt --arch r2plus1d_18@112x16 x3d_m@224x16 movinet_a0@172x16 tsm_mobilenet_v2@224x8`
+
 ## Email cảnh báo cho Upload và Webcam
 
 Đặt `EMAIL_ALERTS_ENABLED=false` trong `.env` để tạm tắt email cho cả Upload và Webcam; đặt `true` để bật lại. Khởi động lại backend sau khi thay đổi.

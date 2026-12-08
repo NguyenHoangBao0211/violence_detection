@@ -112,3 +112,39 @@ def holm(pvalues: Sequence[float]) -> list[float]:
         running = max(running, min(1.0, (len(valid) - rank) * p[i]))
         adjusted[i] = running
     return adjusted.tolist()
+
+
+def wilson(k: int, n: int, level: float = 0.95) -> tuple[float, float]:
+    """Wilson score interval for a proportion k/n."""
+    from scipy.stats import norm
+
+    if n == 0:
+        return float("nan"), float("nan")
+    z = norm.ppf(1 - (1 - level) / 2)
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return float(centre - half), float(centre + half)
+
+
+def poisson_rate_ci(count: int, exposure: float, level: float = 0.95) -> tuple[float, float]:
+    """Exact (Garwood) interval for a rate, e.g. false alarms per hour.
+
+    With zero alarms in T hours the upper bound is about 3/T (the rule of three).
+    """
+    if exposure <= 0:
+        return float("nan"), float("nan")
+    a = 1 - level
+    lo = chi2.ppf(a / 2, 2 * count) / 2 if count else 0.0
+    hi = chi2.ppf(1 - a / 2, 2 * count + 2) / 2
+    return float(lo / exposure), float(hi / exposure)
+
+
+def cohen_kappa(a, b) -> float:
+    """Cohen's kappa for two binary label sequences of the same length."""
+    a, b = np.asarray(a, dtype=int), np.asarray(b, dtype=int)
+    if not len(a):
+        return float("nan")
+    po = float((a == b).mean())
+    pe = float(a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean()))
+    return 1.0 if pe == 1 else (po - pe) / (1 - pe)

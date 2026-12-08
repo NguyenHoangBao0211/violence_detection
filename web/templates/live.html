@@ -13,6 +13,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
             </button>
             <div class="menu-pop" id="camMenu" hidden>
+              <button id="flipCamBtn" type="button">Đổi camera trước/sau</button>
               <button id="record10Btn" type="button" disabled data-i18n="btn_record_10s">Quay thử 10s</button>
               <a href="/history" data-i18n="nav_history">Lịch sử cảnh báo</a>
               <a href="/settings" data-i18n="nav_settings">Cài đặt</a>
@@ -183,9 +184,23 @@
 
   camMenuBtn.addEventListener("click", (e) => { e.stopPropagation(); camMenu.hidden = !camMenu.hidden; });
   document.addEventListener("click", () => { camMenu.hidden = true; });
+  // iPhone Safari không có Fullscreen API cho div -> dùng lớp phủ toàn màn hình bằng CSS.
+  const closeFs = document.createElement("button");
+  closeFs.type = "button"; closeFs.className = "fs-close"; closeFs.textContent = "✕ Đóng";
+  closeFs.hidden = true;
+  stage.appendChild(closeFs);
+  function setPseudoFs(on) {
+    stage.classList.toggle("pseudo-fs", on);
+    document.body.classList.toggle("pseudo-fs-lock", on);
+    closeFs.hidden = !on;
+  }
+  closeFs.addEventListener("click", (e) => { e.stopPropagation(); setPseudoFs(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPseudoFs(false); });
   fullBtn.addEventListener("click", () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (stage.requestFullscreen) stage.requestFullscreen();
+    if (stage.classList.contains("pseudo-fs")) { setPseudoFs(false); return; }
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (stage.requestFullscreen) stage.requestFullscreen().catch(() => setPseudoFs(true));
+    else setPseudoFs(true);
   });
 
   // "Xử lý" state lives in this browser only (per-viewer convenience).
@@ -865,10 +880,34 @@
 
   record10Btn.addEventListener("click", startTestRecording);
 
+  let camFacing = "user";
+  const flipCamBtn = document.getElementById("flipCamBtn");
+  flipCamBtn.addEventListener("click", async () => {
+    camFacing = camFacing === "user" ? "environment" : "user";
+    if (!stream) { status.textContent = "Camera: " + (camFacing === "user" ? "trước" : "sau"); return; }
+    try {
+      const ns = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false,
+      });
+      stream.getTracks().forEach((t) => t.stop());
+      stream = ns;
+      cam.srcObject = ns;
+      await cam.play().catch(() => {});
+    } catch (e) {
+      camFacing = camFacing === "user" ? "environment" : "user";
+      status.textContent = t("camera_open_error") + e.message;
+    }
+  });
+
   startBtn.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      status.textContent = "Trình duyệt chặn camera: cần mở bằng HTTPS (xem run_webcam_phone.bat).";
+      status.className = "result violence";
+      return;
+    }
     try {
       stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
+        video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } },
         audio: false,
       });
     } catch (e) {

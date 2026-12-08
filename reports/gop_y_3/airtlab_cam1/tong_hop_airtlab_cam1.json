@@ -1,0 +1,12 @@
+{
+ "videos": 60,
+ "windows": 1006,
+ "seconds": 323.7,
+ "false_alarms": 0,
+ "ci95_per_hour": [
+  0.0,
+  41.02553609765267
+ ],
+ "max_prob": 0.1790161728858947,
+ "windows_ge_thr": 0
+}
