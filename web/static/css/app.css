@@ -712,8 +712,11 @@ table.kv code { font-size: 0.8rem; background: var(--surface-muted); padding: 2p
 @media (max-width: 860px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "side" "main"; }
   .sidebar { position: static; height: auto; padding: 10px 16px 0; }
-  .side-nav { flex-direction: row; overflow-x: auto; }
-  .side-nav a { white-space: nowrap; padding: 9px 12px; }
+  .side-nav { flex-direction: column; overflow: visible; }
+  .side-nav a { white-space: nowrap; padding: 12px 14px; font-size: 1rem; }
+  .sidebar { display: none; padding-bottom: 10px; background: var(--surface, #fff); border-bottom: 1px solid var(--border); }
+  .sidebar.open { display: block; }
+  .menu-toggle { display: inline-flex; }
   .side-foot { display: none; }
   .main { padding: 14px 16px 28px; }
   .appbar { padding: 10px 16px; flex-wrap: wrap; }
@@ -748,3 +751,7 @@ body.pseudo-fs-lock { overflow: hidden; }
   .up-controls .group #btnDetect { grid-column: 1 / -1; font-size: 1rem; padding: 14px; font-weight: 700; }
   .up-controls .cam-info { width: 100%; }
 }
+
+/* Nút menu 3 gạch (chỉ hiện trên điện thoại) */
+.menu-toggle { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; margin-right: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-muted, #f1f4f9); color: var(--text); cursor: pointer; flex: none; }
+.menu-toggle svg { width: 22px; height: 22px; }

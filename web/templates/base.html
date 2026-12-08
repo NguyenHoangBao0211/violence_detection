@@ -23,6 +23,9 @@
 <body>
   <div class="app">
     <header class="appbar">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="sideMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <a class="brand" href="/live">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32">
@@ -49,7 +52,7 @@
       </div>
     </header>
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="sideMenu">
       <nav class="side-nav">
         <a href="/live" class="{% if active == 'live' %}active{% endif %}">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2l9 7.2V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.6l9-7.2z"/></svg>
@@ -86,6 +89,15 @@
       {% block content %}{% endblock %}
     </main>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("menuToggle"), side = document.getElementById("sideMenu");
+      if (!btn || !side) return;
+      function set(on) { side.classList.toggle("open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); }
+      btn.addEventListener("click", function (e) { e.stopPropagation(); set(!side.classList.contains("open")); });
+      document.addEventListener("click", function (e) { if (!side.contains(e.target)) set(false); });
+    })();
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
