@@ -755,3 +755,7 @@ body.pseudo-fs-lock { overflow: hidden; }
 /* Nút menu 3 gạch (chỉ hiện trên điện thoại) */
 .menu-toggle { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; margin-right: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-muted, #f1f4f9); color: var(--text); cursor: pointer; flex: none; }
 .menu-toggle svg { width: 22px; height: 22px; }
+
+/* Sửa thứ tự ưu tiên: hiện nút ☰ trên điện thoại, ẩn nút Đóng khi không phóng to */
+@media (max-width: 860px) { .menu-toggle { display: inline-flex; } }
+.fs-close[hidden] { display: none !important; }
