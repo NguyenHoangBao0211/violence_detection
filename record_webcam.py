@@ -15,7 +15,9 @@ reports/outputs/infer/prediction.json + attention_best_clip.png
 from __future__ import annotations
 
 import argparse
+import json
 import time
+from datetime import datetime
 from pathlib import Path
 
 import cv2
@@ -67,6 +69,14 @@ def record(output: str, seconds: float, fps: float, cam_index: int, width: int, 
 
     elapsed = time.time() - start
     print(f"Da luu {n_frames} frame trong {elapsed:.1f}s -> {out_path}")
+    # The mp4 header says `fps`, but webcams often deliver fewer frames. The
+    # wall-clock length here is what false alarms per hour must divide by.
+    out_path.with_suffix(".json").write_text(json.dumps({
+        "started": datetime.fromtimestamp(start).isoformat(timespec="seconds"),
+        "elapsed_s": round(elapsed, 2), "frames": n_frames,
+        "measured_fps": round(n_frames / elapsed, 2) if elapsed else None, "header_fps": fps,
+        "size": [actual_w, actual_h],
+    }, indent=2), encoding="utf-8")
     return out_path
 
 

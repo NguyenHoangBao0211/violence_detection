@@ -1,5 +1,18 @@
 # Phát hiện bạo lực — CNN + BiLSTM + Attention
 
+## Webcam kết hợp hai model
+
+Camera dùng `checkpoints/mobilenet_bilstm_attention.pt` và model cũ
+`checkpoints/resnet50_bilstm_attention.pt` (dự phòng `best2.pt`). Điểm bạo lực
+là trung bình 50/50 của hai model, với ngưỡng của MobileNet (hiện tại 0.5).
+Bộ lọc chuyển động và MoViNet hiện có tiếp tục xử lý điểm kết hợp.
+Trang upload giữ nguyên model cũ. Khởi động lại backend để nạp thay đổi.
+
+`/health` trả đường dẫn hai checkpoint và `webcam_ensemble`.
+`/predict/live` trả `model_probs.primary` (MobileNet) và
+`model_probs.secondary` (model cũ) trước bộ lọc. Hai lượt suy luận làm tăng
+độ trễ; cần đo trên webcam thực tế để chọn trọng số và ngưỡng.
+
 Dự án dùng **notebook Kaggle để train** và **FastAPI để chạy web localhost**.
 Mô hình phân loại cả clip thành `non_violence` hoặc `violence`.
 
@@ -11,10 +24,12 @@ Cần Python 3.10+ và checkpoint PyTorch tương thích.
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --loop asyncio:SelectorEventLoop
 ```
 
 Có thể chạy `run_web.bat` sau khi kích hoạt môi trường Python.
+Trên Windows nên giữ `--loop asyncio:SelectorEventLoop`: vòng lặp mặc định (Proactor) in lỗi
+`WinError 10054` và có thể ngừng nhận kết nối khi trình duyệt ngắt request (tắt camera, tải lại trang).
 
 - Upload: `http://127.0.0.1:8000/`
 - Webcam: `http://127.0.0.1:8000/live`
@@ -90,7 +105,29 @@ lấy frame theo thời gian. Kết quả hai luồng chưa thể so trực ti�
 ở giai đoạn khởi động. Khung HOG trên giao diện là khung người hoặc khung mặc định,
 không xác định riêng người nào đang bạo lực.
 
-## 4. Cấu trúc đang sử dụng
+## 4. Fine-tune cho webcam
+
+Model gốc (`best2.pt`) học trên RWF-2000 (camera an ninh). Để webcam dự đoán đúng,
+fine-tune thêm bằng clip quay từ chính webcam:
+
+1. **Thu thập:** mở trang Camera, bật camera, dùng khung "Thu thập dữ liệu webcam".
+   Mỗi lần bấm quay clip 4 giây (đếm ngược 3 giây), lưu vào
+   `data/webcam_dataset/violence/` hoặc `data/webcam_dataset/non_violence/`.
+   Nên có 100–200 clip mỗi lớp; lớp không bạo lực cần nhiều cử động mạnh
+   (ôm, nhảy, tập thể dục, vẫy tay, đi lại) và cả cảnh phòng trống.
+2. **Chia tập:** tự động theo tên file (~70% train, 10% val, 20% test), xem
+   `src/data/webcam_dataset.py`. Không cần tạo manifest.
+3. **Đánh giá trước fine-tune:**
+   `python -m src.eval_webcam --checkpoint checkpoints/best2.pt --threshold 0.75`
+4. **Fine-tune** trên Kaggle/Colab (GPU): upload `data/webcam_dataset` và `best2.pt`,
+   sửa `WEBCAM_ROOT`, `INIT_CHECKPOINT` và `EXTRA_DATASETS` (RWF-2000, RLVS, AIRTLab — các bộ `best2.pt` đã học, để model không quên) trong
+   `notebooks/finetune_webcam.py` rồi chạy. Chép `best_webcam.pt` về `checkpoints/`.
+5. **Đánh giá sau fine-tune:**
+   `python -m src.eval_webcam --checkpoint checkpoints/best2.pt checkpoints/best_webcam.pt`
+6. Restart web. Trang Camera tự dùng `checkpoints/best_webcam.pt` nếu có, với ngưỡng
+   đã chọn trên tập val; trang Upload vẫn dùng `best2.pt`.
+
+## 5. Cấu trúc đang sử dụng
 
 ```text
 notebooks/kaggle_train_cnn_lstm.ipynb   Train và đánh giá trên Kaggle
@@ -100,6 +137,9 @@ src/history.py                       SQLite và lưu ảnh/video lịch sử
 src/models/cnn_lstm.py                ResNet18/50 + BiLSTM + Attention
 src/data/preprocess.py               Chia cửa sổ video cho suy luận
 src/data/transforms.py               Resize/crop và chuẩn hóa frame
+src/data/webcam_dataset.py           Đọc và chia tập dữ liệu webcam
+src/eval_webcam.py                   Đánh giá checkpoint trên clip webcam
+notebooks/finetune_webcam.py         Fine-tune best2.pt bằng dữ liệu webcam
 src/utils/config.py                  Đọc cấu hình và đường dẫn project
 src/utils/viz.py                     Vẽ attention cho video upload
 src/smoke_test.py                     Kiểm tra forward model không cần dataset
@@ -117,3 +157,71 @@ run_web.bat                          Khởi động web trên Windows
 ```
 
 Luồng train local/pipeline demo cũ đã được gỡ; huấn luyện và đánh giá dataset thực hiện trong notebook Kaggle.
+
+## 6. Thí nghiệm theo góp ý phản biện
+
+Hai checkpoint đang triển khai: `checkpoints/base_best.pt` (tải lên, MobileNetV2–BiLSTM–Attention) và
+`checkpoints/final_best.pt` (camera, R(2+1)D-18, 32 khung 224 px). Mọi script ghi commit git, SHA-256 của
+checkpoint và manifest, và dự đoán của từng mẫu, nên mỗi con số trong bài đều truy được nguồn.
+R(2+1)D-18 rất chậm trên CPU; khi chạy trên nhiều video, hãy dùng GPU (Kaggle T4 hoặc máy có CUDA).
+
+### 6.1 Tập test độc lập theo phiên, người và địa điểm
+
+1. Quay các phiên mới. Lập `data/field/clips.csv` gồm `path,label,session_id,persons,location`
+   (`persons` là mã người, cách nhau bởi `;`, ví dụ `P03;P04`).
+2. Chia tập. Người và phòng đã có trong MyWebcam phải khai báo là "đã thấy" để không vào test:
+   `python -m src.research.group_split data/field/clips.csv --test-locations L3,L4 --seen-persons P01,P02 --seen-locations L1`
+   Lệnh ghi `split.csv` và `split_report.json`, và dừng nếu một phiên, người, địa điểm hoặc tệp
+   trùng SHA-256 nằm ở cả train và test. Có thể kiểm tra lại bất cứ lúc nào bằng `--check`.
+3. Chạy cả hai checkpoint trên cùng tập test:
+   `python -m src.research.eval_checkpoints data/field/split.csv --checkpoint checkpoints/base_best.pt checkpoints/final_best.pt`
+   Kết quả nằm trong `reports/research/eval_split/`: `window_predictions.csv`, `video_predictions.csv`,
+   `run_info.json`, và `report.md` (KTC Wilson, KTC F1 bootstrap theo nhóm, McNemar, kết quả theo địa điểm
+   và theo phiên). Lệnh này cũng chạy được trên `manifest_resolved.csv` của notebook để dựng lại tập test
+   749 video công khai. Thêm `--stride app` nếu muốn dùng bước trượt giãn như trang tải lên.
+
+### 6.2 Luật tổng hợp trên video dài có mốc sự kiện
+
+1. Hai người gán nhãn độc lập bằng `reports/label_review/annotate_events.html` (mở trực tiếp trong trình
+   duyệt; video không rời máy). Mỗi người xuất một `annotations_<mã>.csv`; gộp hai tệp thành một CSV.
+2. Chấm mọi cửa sổ của các video dài (bước 8 khung). Cột `split` (`val`/`test`) là tùy chọn:
+   `python -m src.research.eval_checkpoints data/long/manifest.csv --split all --checkpoint checkpoints/base_best.pt checkpoints/final_best.pt --out reports/research/long`
+3. So sánh bốn luật (đa số, k cửa sổ liên tiếp, max, trung bình có trọng số):
+   `python -m src.research.temporal_rules reports/research/long --annotations data/long/annotations.csv --checkpoint base_best.pt`
+   Báo cáo gồm kappa Cohen giữa hai người gán nhãn, recall/precision/F1 theo sự kiện, cảnh báo sai mỗi giờ,
+   độ trễ phát hiện, F1 theo giây, và ΔF1 so với luật đa số (bootstrap theo nhóm). Tham số được chọn trên
+   video `val`; nếu không có cột `split` thì dùng kiểm định chéo theo nhóm.
+
+### 6.3 Cảnh báo sai mỗi giờ trên webcam không có bạo lực
+
+Quay 1–2 giờ sinh hoạt bình thường trước camera (đi lại, ngồi, vẫy tay, nhiều người, bật/tắt đèn):
+`python record_webcam.py --output data/calm/calm_01.mp4 --seconds 3600 --fps 30`
+(file `.json` đi kèm ghi thời lượng thực tế). Sau đó phát lại bằng đúng logic của trang Camera:
+`python -m src.research.false_alarms replay data/calm/*.mp4`
+Hoặc mở trang Camera suốt buổi quay rồi đếm sự kiện đã lưu:
+`python -m src.research.false_alarms history --start 2026-12-06T09:00 --end 2026-12-06T11:00`
+Kết quả có KTC Poisson chính xác. Không có cảnh báo nào trong T giờ chỉ cho phép kết luận tỷ lệ < ~3/T mỗi giờ.
+
+### 6.4 Mô hình nhẹ hơn cho luồng webcam
+
+`src/models/light.py` gồm R(2+1)D-18 (112 px, trọng số Kinetics), X3D-M, MoViNet-A0 và TSM-MobileNetV2.
+Huấn luyện trên GPU, dùng cùng manifest chia theo nhóm:
+`python -m src.research.train_light manifest_resolved.csv --arch r2plus1d_18 --size 112 --frames 16`
+Checkpoint mang sẵn `chosen_config`, nên `src.infer`, trang web và `eval_checkpoints` nạp được ngay.
+Đo chi phí (kể cả kiến trúc chưa huấn luyện):
+`python -m src.research.benchmark --threads 2 --checkpoint checkpoints/base_best.pt checkpoints/final_best.pt --arch r2plus1d_18@112x16 x3d_m@224x16 movinet_a0@172x16 tsm_mobilenet_v2@224x8`
+
+## Email cảnh báo cho Upload và Webcam
+
+Đặt `EMAIL_ALERTS_ENABLED=false` trong `.env` để tạm tắt email cho cả Upload và Webcam; đặt `true` để bật lại. Khởi động lại backend sau khi thay đổi.
+
+Cấu hình `ALERT_TO`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` trong `.env` theo `.env.example`, rồi khởi động lại backend. SMTP dùng STARTTLS (mặc định cổng 587). Với Gmail, dùng mật khẩu ứng dụng cho tài khoản gửi.
+
+- Upload: gửi một email sau khi lưu kết quả nếu nhãn toàn video là bạo lực hoặc có đoạn bạo lực, kể cả khi nhãn toàn video không bạo lực.
+- Webcam: gửi một email khi sự kiện kết thúc và đã lưu lịch sử; không gửi theo từng frame hoặc lượt dự đoán.
+- Giao diện hiển thị trạng thái gửi mail. Lỗi SMTP không làm mất kết quả phân tích hoặc bản ghi đã lưu.
+- Kiểm thử không gửi email thật: `python -m unittest discover -s tests -p test_mail_alert.py -v`.
+
+## Xuất báo cáo PDF
+
+Trang Upload và Webcam tải trực tiếp file `.pdf` qua `/reports/pdf`, không cần in từ HTML. Backend dùng Matplotlib và font DejaVu Sans hỗ trợ tiếng Việt. Khởi động lại backend sau khi cập nhật source.

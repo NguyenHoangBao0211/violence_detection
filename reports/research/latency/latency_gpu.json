@@ -1,0 +1,697 @@
+{
+  "label": "gpu",
+  "video": "C:/Users/ASUS/AppData/Local/Temp/claude/715a67560fe5fbf8/548c0b4d-fd09-41a8-ab89-42cbcfae5015/scratchpad/latency/stream.mp4",
+  "checkpoint": "C:\\Users\\ASUS\\Downloads\\violence-detection\\violence-detection\\checkpoints\\final_best.pt",
+  "device": "cuda",
+  "window_frames": 32,
+  "requests": 75,
+  "errors": 0,
+  "request_ms_p50": 275,
+  "request_ms_p95": 333,
+  "server_ms_p50": 233,
+  "updates_per_s": 0.75,
+  "target_updates_per_s": 4.55,
+  "skipped_share": 0.757,
+  "alarm_latency_s": [
+    null,
+    null
+  ],
+  "alarms_shown_at_s": [],
+  "records": [
+    {
+      "first": 1,
+      "sent": 1.3217100000001665,
+      "received": 1.6361732999994274,
+      "status": 200,
+      "prob": 0.040035150945186615,
+      "threshold": 0.5,
+      "server_ms": 267
+    },
+    {
+      "first": 34,
+      "sent": 2.644679900000483,
+      "received": 2.920393399999739,
+      "status": 200,
+      "prob": 0.03815145790576935,
+      "threshold": 0.5,
+      "server_ms": 235
+    },
+    {
+      "first": 67,
+      "sent": 3.9667040999993333,
+      "received": 4.314223100000163,
+      "status": 200,
+      "prob": 0.22686129808425903,
+      "threshold": 0.5,
+      "server_ms": 299
+    },
+    {
+      "first": 100,
+      "sent": 5.28963880000083,
+      "received": 5.587796300000264,
+      "status": 200,
+      "prob": 0.39037612080574036,
+      "threshold": 0.5,
+      "server_ms": 260
+    },
+    {
+      "first": 133,
+      "sent": 6.612680599999294,
+      "received": 6.937597000000096,
+      "status": 200,
+      "prob": 0.08240316808223724,
+      "threshold": 0.5,
+      "server_ms": 272
+    },
+    {
+      "first": 166,
+      "sent": 7.935094899999967,
+      "received": 8.29761309999958,
+      "status": 200,
+      "prob": 0.06155385449528694,
+      "threshold": 0.5,
+      "server_ms": 305
+    },
+    {
+      "first": 199,
+      "sent": 9.258332299999893,
+      "received": 9.583566299999802,
+      "status": 200,
+      "prob": 0.0960041806101799,
+      "threshold": 0.5,
+      "server_ms": 271
+    },
+    {
+      "first": 232,
+      "sent": 10.580654499999582,
+      "received": 10.880590299999312,
+      "status": 200,
+      "prob": 0.12746137380599976,
+      "threshold": 0.5,
+      "server_ms": 256
+    },
+    {
+      "first": 265,
+      "sent": 11.903586500000529,
+      "received": 12.200900899999397,
+      "status": 200,
+      "prob": 0.11947306990623474,
+      "threshold": 0.5,
+      "server_ms": 257
+    },
+    {
+      "first": 298,
+      "sent": 13.227228300000206,
+      "received": 13.497688699999344,
+      "status": 200,
+      "prob": 0.10543017089366913,
+      "threshold": 0.5,
+      "server_ms": 233
+    },
+    {
+      "first": 331,
+      "sent": 14.549916199999643,
+      "received": 14.812882599999284,
+      "status": 200,
+      "prob": 0.3738488256931305,
+      "threshold": 0.5,
+      "server_ms": 225
+    },
+    {
+      "first": 364,
+      "sent": 15.87302660000023,
+      "received": 16.137311799999225,
+      "status": 200,
+      "prob": 0.09500054270029068,
+      "threshold": 0.5,
+      "server_ms": 230
+    },
+    {
+      "first": 397,
+      "sent": 17.19506200000069,
+      "received": 17.456064300000435,
+      "status": 200,
+      "prob": 0.11586760729551315,
+      "threshold": 0.5,
+      "server_ms": 226
+    },
+    {
+      "first": 430,
+      "sent": 18.517476799999713,
+      "received": 18.787812599999597,
+      "status": 200,
+      "prob": 0.4528515636920929,
+      "threshold": 0.5,
+      "server_ms": 231
+    },
+    {
+      "first": 463,
+      "sent": 19.83994200000052,
+      "received": 20.114725299999918,
+      "status": 200,
+      "prob": 0.3528549075126648,
+      "threshold": 0.5,
+      "server_ms": 236
+    },
+    {
+      "first": 497,
+      "sent": 21.162483599999177,
+      "received": 21.474571799999467,
+      "status": 200,
+      "prob": 0.06747285276651382,
+      "threshold": 0.5,
+      "server_ms": 278
+    },
+    {
+      "first": 530,
+      "sent": 22.485329699999056,
+      "received": 22.75011859999904,
+      "status": 200,
+      "prob": 0.052966274321079254,
+      "threshold": 0.5,
+      "server_ms": 228
+    },
+    {
+      "first": 563,
+      "sent": 23.807788000000073,
+      "received": 24.07162640000024,
+      "status": 200,
+      "prob": 0.04568251222372055,
+      "threshold": 0.5,
+      "server_ms": 226
+    },
+    {
+      "first": 596,
+      "sent": 25.130972799999654,
+      "received": 25.394109000000753,
+      "status": 200,
+      "prob": 0.16212467849254608,
+      "threshold": 0.5,
+      "server_ms": 226
+    },
+    {
+      "first": 629,
+      "sent": 26.454140399999233,
+      "received": 26.748942599999282,
+      "status": 200,
+      "prob": 0.2819730341434479,
+      "threshold": 0.5,
+      "server_ms": 233
+    },
+    {
+      "first": 662,
+      "sent": 27.77701630000047,
+      "received": 28.05227720000039,
+      "status": 200,
+      "prob": 0.11183083802461624,
+      "threshold": 0.5,
+      "server_ms": 228
+    },
+    {
+      "first": 695,
+      "sent": 29.099728200000754,
+      "received": 29.37661189999926,
+      "status": 200,
+      "prob": 0.25943195819854736,
+      "threshold": 0.5,
+      "server_ms": 229
+    },
+    {
+      "first": 728,
+      "sent": 30.422578600000634,
+      "received": 30.690209099999265,
+      "status": 200,
+      "prob": 0.09092990309000015,
+      "threshold": 0.5,
+      "server_ms": 223
+    },
+    {
+      "first": 761,
+      "sent": 31.746064599999954,
+      "received": 32.0162478000002,
+      "status": 200,
+      "prob": 0.118256114423275,
+      "threshold": 0.5,
+      "server_ms": 224
+    },
+    {
+      "first": 794,
+      "sent": 33.068774600000324,
+      "received": 33.341667400000006,
+      "status": 200,
+      "prob": 0.08252738416194916,
+      "threshold": 0.5,
+      "server_ms": 227
+    },
+    {
+      "first": 827,
+      "sent": 34.39109339999959,
+      "received": 34.666268999999375,
+      "status": 200,
+      "prob": 0.19860346615314484,
+      "threshold": 0.5,
+      "server_ms": 231
+    },
+    {
+      "first": 860,
+      "sent": 35.71469509999952,
+      "received": 35.96661780000068,
+      "status": 200,
+      "prob": 0.1460837870836258,
+      "threshold": 0.5,
+      "server_ms": 219
+    },
+    {
+      "first": 893,
+      "sent": 37.03793869999936,
+      "received": 37.30072560000008,
+      "status": 200,
+      "prob": 0.09318485856056213,
+      "threshold": 0.5,
+      "server_ms": 230
+    },
+    {
+      "first": 927,
+      "sent": 38.3625262000005,
+      "received": 38.66949580000073,
+      "status": 200,
+      "prob": 0.11518347263336182,
+      "threshold": 0.5,
+      "server_ms": 274
+    },
+    {
+      "first": 960,
+      "sent": 39.68608850000055,
+      "received": 39.94902279999951,
+      "status": 200,
+      "prob": 0.08477331697940826,
+      "threshold": 0.5,
+      "server_ms": 231
+    },
+    {
+      "first": 993,
+      "sent": 41.00843250000071,
+      "received": 41.26440779999939,
+      "status": 200,
+      "prob": 0.04240984842181206,
+      "threshold": 0.5,
+      "server_ms": 224
+    },
+    {
+      "first": 1026,
+      "sent": 42.3307163999998,
+      "received": 42.594058999999106,
+      "status": 200,
+      "prob": 0.46583348512649536,
+      "threshold": 0.5,
+      "server_ms": 223
+    },
+    {
+      "first": 1059,
+      "sent": 43.65339959999983,
+      "received": 43.931402700000035,
+      "status": 200,
+      "prob": 0.26775553822517395,
+      "threshold": 0.5,
+      "server_ms": 229
+    },
+    {
+      "first": 1092,
+      "sent": 44.976446900000155,
+      "received": 45.25127679999969,
+      "status": 200,
+      "prob": 0.3578680157661438,
+      "threshold": 0.5,
+      "server_ms": 228
+    },
+    {
+      "first": 1125,
+      "sent": 46.2985594999991,
+      "received": 46.595535200000086,
+      "status": 200,
+      "prob": 0.564312219619751,
+      "threshold": 0.5,
+      "server_ms": 231
+    },
+    {
+      "first": 1158,
+      "sent": 47.621180000000095,
+      "received": 47.89252409999972,
+      "status": 200,
+      "prob": 0.06081254780292511,
+      "threshold": 0.5,
+      "server_ms": 236
+    },
+    {
+      "first": 1191,
+      "sent": 48.94389670000055,
+      "received": 49.20654719999948,
+      "status": 200,
+      "prob": 0.06814165413379669,
+      "threshold": 0.5,
+      "server_ms": 225
+    },
+    {
+      "first": 1224,
+      "sent": 50.26715399999921,
+      "received": 50.528848500000095,
+      "status": 200,
+      "prob": 0.07744495570659637,
+      "threshold": 0.5,
+      "server_ms": 223
+    },
+    {
+      "first": 1257,
+      "sent": 51.59023200000047,
+      "received": 51.85566479999943,
+      "status": 200,
+      "prob": 0.0879880040884018,
+      "threshold": 0.5,
+      "server_ms": 228
+    },
+    {
+      "first": 1290,
+      "sent": 52.91383329999917,
+      "received": 53.17406429999937,
+      "status": 200,
+      "prob": 0.07122541964054108,
+      "threshold": 0.5,
+      "server_ms": 224
+    },
+    {
+      "first": 1323,
+      "sent": 54.23624910000035,
+      "received": 54.50748620000013,
+      "status": 200,
+      "prob": 0.07417307049036026,
+      "threshold": 0.5,
+      "server_ms": 233
+    },
+    {
+      "first": 1356,
+      "sent": 55.55941019999955,
+      "received": 55.8673859999999,
+      "status": 200,
+      "prob": 0.17818507552146912,
+      "threshold": 0.5,
+      "server_ms": 270
+    },
+    {
+      "first": 1390,
+      "sent": 56.88374459999977,
+      "received": 57.151593599999615,
+      "status": 200,
+      "prob": 0.4387795925140381,
+      "threshold": 0.5,
+      "server_ms": 234
+    },
+    {
+      "first": 1423,
+      "sent": 58.20674619999954,
+      "received": 58.46520269999928,
+      "status": 200,
+      "prob": 0.4482121765613556,
+      "threshold": 0.5,
+      "server_ms": 226
+    },
+    {
+      "first": 1456,
+      "sent": 59.52940809999927,
+      "received": 59.78840610000043,
+      "status": 200,
+      "prob": 0.4766433537006378,
+      "threshold": 0.5,
+      "server_ms": 229
+    },
+    {
+      "first": 1489,
+      "sent": 60.85245749999922,
+      "received": 61.1131776000002,
+      "status": 200,
+      "prob": 0.7257463932037354,
+      "threshold": 0.5,
+      "server_ms": 228
+    },
+    {
+      "first": 1522,
+      "sent": 62.175076999999874,
+      "received": 62.44155780000074,
+      "status": 200,
+      "prob": 0.0835486352443695,
+      "threshold": 0.5,
+      "server_ms": 231
+    },
+    {
+      "first": 1555,
+      "sent": 63.498285300000134,
+      "received": 63.756944900000235,
+      "status": 200,
+      "prob": 0.08222155272960663,
+      "threshold": 0.5,
+      "server_ms": 224
+    },
+    {
+      "first": 1588,
+      "sent": 64.8221768000003,
+      "received": 65.08638079999946,
+      "status": 200,
+      "prob": 0.08490347117185593,
+      "threshold": 0.5,
+      "server_ms": 228
+    },
+    {
+      "first": 1621,
+      "sent": 66.14470289999917,
+      "received": 66.42223539999941,
+      "status": 200,
+      "prob": 0.07817639410495758,
+      "threshold": 0.5,
+      "server_ms": 224
+    },
+    {
+      "first": 1654,
+      "sent": 67.46692599999915,
+      "received": 67.72290319999956,
+      "status": 200,
+      "prob": 0.16798579692840576,
+      "threshold": 0.5,
+      "server_ms": 224
+    },
+    {
+      "first": 1687,
+      "sent": 68.78952629999912,
+      "received": 69.09840299999996,
+      "status": 200,
+      "prob": 0.1343718022108078,
+      "threshold": 0.5,
+      "server_ms": 265
+    },
+    {
+      "first": 1720,
+      "sent": 70.11174419999952,
+      "received": 70.47665120000056,
+      "status": 200,
+      "prob": 0.16207578778266907,
+      "threshold": 0.5,
+      "server_ms": 318
+    },
+    {
+      "first": 1753,
+      "sent": 71.43459040000016,
+      "received": 71.74846590000016,
+      "status": 200,
+      "prob": 0.4112473726272583,
+      "threshold": 0.5,
+      "server_ms": 273
+    },
+    {
+      "first": 1786,
+      "sent": 72.7575498999995,
+      "received": 73.07709749999958,
+      "status": 200,
+      "prob": 0.38709595799446106,
+      "threshold": 0.5,
+      "server_ms": 273
+    },
+    {
+      "first": 1819,
+      "sent": 74.07992120000017,
+      "received": 74.41399300000012,
+      "status": 200,
+      "prob": 0.3796233832836151,
+      "threshold": 0.5,
+      "server_ms": 285
+    },
+    {
+      "first": 1853,
+      "sent": 75.40175529999942,
+      "received": 75.7259737000004,
+      "status": 200,
+      "prob": 0.18570171296596527,
+      "threshold": 0.5,
+      "server_ms": 271
+    },
+    {
+      "first": 1886,
+      "sent": 76.72447920000013,
+      "received": 77.04327759999978,
+      "status": 200,
+      "prob": 0.5023900270462036,
+      "threshold": 0.5,
+      "server_ms": 272
+    },
+    {
+      "first": 1919,
+      "sent": 78.0471006000007,
+      "received": 78.36198730000069,
+      "status": 200,
+      "prob": 0.30830076336860657,
+      "threshold": 0.5,
+      "server_ms": 271
+    },
+    {
+      "first": 1952,
+      "sent": 79.37000110000008,
+      "received": 79.67754260000038,
+      "status": 200,
+      "prob": 0.12370918691158295,
+      "threshold": 0.5,
+      "server_ms": 265
+    },
+    {
+      "first": 1985,
+      "sent": 80.69267910000053,
+      "received": 81.00833310000053,
+      "status": 200,
+      "prob": 0.12338296324014664,
+      "threshold": 0.5,
+      "server_ms": 273
+    },
+    {
+      "first": 2018,
+      "sent": 82.01469449999968,
+      "received": 82.34794110000075,
+      "status": 200,
+      "prob": 0.11773798614740372,
+      "threshold": 0.5,
+      "server_ms": 274
+    },
+    {
+      "first": 2051,
+      "sent": 83.33753070000057,
+      "received": 83.65977530000055,
+      "status": 200,
+      "prob": 0.1158294752240181,
+      "threshold": 0.5,
+      "server_ms": 275
+    },
+    {
+      "first": 2084,
+      "sent": 84.6599540999996,
+      "received": 84.98281580000003,
+      "status": 200,
+      "prob": 0.13658004999160767,
+      "threshold": 0.5,
+      "server_ms": 274
+    },
+    {
+      "first": 2117,
+      "sent": 85.98228820000077,
+      "received": 86.25662949999969,
+      "status": 200,
+      "prob": 0.0919080600142479,
+      "threshold": 0.5,
+      "server_ms": 242
+    },
+    {
+      "first": 2150,
+      "sent": 87.30521930000032,
+      "received": 87.56800769999973,
+      "status": 200,
+      "prob": 0.21577705442905426,
+      "threshold": 0.5,
+      "server_ms": 231
+    },
+    {
+      "first": 2183,
+      "sent": 88.62779020000016,
+      "received": 88.9501495000004,
+      "status": 200,
+      "prob": 0.10492172092199326,
+      "threshold": 0.5,
+      "server_ms": 274
+    },
+    {
+      "first": 2216,
+      "sent": 89.9504223999993,
+      "received": 90.25850580000042,
+      "status": 200,
+      "prob": 0.12541955709457397,
+      "threshold": 0.5,
+      "server_ms": 269
+    },
+    {
+      "first": 2249,
+      "sent": 91.27264850000029,
+      "received": 91.54063449999921,
+      "status": 200,
+      "prob": 0.09503424912691116,
+      "threshold": 0.5,
+      "server_ms": 237
+    },
+    {
+      "first": 2282,
+      "sent": 92.59556499999962,
+      "received": 92.89358539999921,
+      "status": 200,
+      "prob": 0.23724542558193207,
+      "threshold": 0.5,
+      "server_ms": 259
+    },
+    {
+      "first": 2315,
+      "sent": 93.9182295999999,
+      "received": 94.21569610000006,
+      "status": 200,
+      "prob": 0.10886970907449722,
+      "threshold": 0.5,
+      "server_ms": 255
+    },
+    {
+      "first": 2349,
+      "sent": 95.24097880000045,
+      "received": 95.5124109999997,
+      "status": 200,
+      "prob": 0.11443538218736649,
+      "threshold": 0.5,
+      "server_ms": 235
+    },
+    {
+      "first": 2382,
+      "sent": 96.56321260000004,
+      "received": 96.82635090000076,
+      "status": 200,
+      "prob": 0.24395351111888885,
+      "threshold": 0.5,
+      "server_ms": 220
+    },
+    {
+      "first": 2415,
+      "sent": 97.88567719999992,
+      "received": 98.17107759999999,
+      "status": 200,
+      "prob": 0.1730787456035614,
+      "threshold": 0.5,
+      "server_ms": 234
+    },
+    {
+      "first": 2448,
+      "sent": 99.20904379999956,
+      "received": 99.48728090000077,
+      "status": 200,
+      "prob": 0.11087700724601746,
+      "threshold": 0.5,
+      "server_ms": 226
+    }
+  ]
+}
