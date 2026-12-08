@@ -26,17 +26,33 @@ class LinearBiasAttention(torch.nn.Module):
 
 
 class VideoMAEDetector(torch.nn.Module):
-    def __init__(self, backbone, processor):
+    def __init__(self, backbone, processor, violent_first=False):
         super().__init__()
         self.backbone = backbone
         self.processor = processor
+        # Some checkpoints put the violent class at index 0 (e.g. Fight/NonFight);
+        # the pipeline expects [non_violence, violence].
+        self.violent_first = violent_first
 
     def clip_transform(self, frames):
         # Processor owns resize/crop/rescale/normalization from the model card.
         return self.processor(list(frames), return_tensors="pt")["pixel_values"][0]
 
     def forward(self, frames):
-        return self.backbone(pixel_values=frames).logits, None
+        logits = self.backbone(pixel_values=frames).logits
+        if self.violent_first:
+            logits = logits.flip(-1)
+        return logits, None
+
+
+def _violent_first(config):
+    """True when the checkpoint's label 0 is the violent class (default: 0=non-violent)."""
+    labels = {int(k): str(v).lower() for k, v in (getattr(config, "id2label", None) or {}).items()}
+    if len(labels) != 2:
+        return False
+    def violent(name):
+        return ("fight" in name or "violen" in name) and not name.startswith(("non", "no_", "no-", "not"))
+    return violent(labels.get(0, "")) and not violent(labels.get(1, ""))
 
 
 def load_videomae(checkpoint, cfg, device):
@@ -53,6 +69,7 @@ def load_videomae(checkpoint, cfg, device):
     if state["classifier.weight"].shape[0] != 2:
         raise ValueError("VideoMAE upload requires two classes.")
     config.num_labels = 2
+    violent_first = _violent_first(config)
     backbone = VideoMAEForVideoClassification(config)
     # Transformers 5 stores Q/K/V biases on Linear layers; version 4 uses
     # separate Q/V parameters. Preserve all supplied biases, including K.
@@ -61,7 +78,7 @@ def load_videomae(checkpoint, cfg, device):
             layer.attention.attention = LinearBiasAttention(config)
     backbone.load_state_dict(state, strict=True)
     processor = VideoMAEImageProcessor.from_pretrained(folder, local_files_only=True)
-    model = VideoMAEDetector(backbone, processor).to(device).eval()
+    model = VideoMAEDetector(backbone, processor, violent_first).to(device).eval()
     out_cfg = deepcopy(cfg or {})
     out_cfg["model_type"] = "videomae"
     out_cfg.setdefault("data", {}).update(

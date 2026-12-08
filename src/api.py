@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import os
@@ -132,6 +133,29 @@ storage.mkdir(parents=True, exist_ok=True)
 (storage / "attention").mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="Violence Detection Web (CNN-LSTM)", version="2.1")
+
+
+def _ignore_closed_socket_noise(loop, context) -> bool:
+    """True for the harmless Windows asyncio error raised when a client closes a
+    connection while the transport is already torn down (SelectorEventLoop + TLS)."""
+    exc = context.get("exception")
+    return (
+        isinstance(exc, AttributeError)
+        and "NoneType" in str(exc)
+        and ("connection_lost" in str(exc) or "'close'" in str(exc))
+    )
+
+
+@app.on_event("startup")
+async def _quiet_closed_socket_noise() -> None:
+    loop = asyncio.get_running_loop()
+
+    def handler(lp, context):
+        if _ignore_closed_socket_noise(lp, context):
+            return
+        lp.default_exception_handler(context)
+
+    loop.set_exception_handler(handler)
 templates.env.globals["app_version"] = app.version
 app.mount("/static", StaticFiles(directory=str(web_dir / "static")), name="static")
 app.mount("/media", StaticFiles(directory=str(storage)), name="media")
