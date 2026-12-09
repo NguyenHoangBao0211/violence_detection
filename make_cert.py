@@ -1,9 +1,5 @@
 """Tao chung chi HTTPS tu ky (certs/cert.pem, certs/key.pem) de dien thoai mo duoc camera."""
 import datetime, ipaddress, os, socket
-from cryptography import x509
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import rsa
-from cryptography.x509.oid import NameOID
 
 def lan_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -16,6 +12,11 @@ ip = lan_ip()
 import sys
 if "--ip" in sys.argv:
     print(ip); raise SystemExit
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.x509.oid import NameOID
+
 os.makedirs("certs", exist_ok=True)
 key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, ip)])

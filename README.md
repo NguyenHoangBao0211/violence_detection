@@ -24,17 +24,28 @@ Cần Python 3.10+ và checkpoint PyTorch tương thích.
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --loop asyncio:SelectorEventLoop
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8001 --loop asyncio:SelectorEventLoop
 ```
 
 Có thể chạy `run_web.bat` sau khi kích hoạt môi trường Python.
 Trên Windows nên giữ `--loop asyncio:SelectorEventLoop`: vòng lặp mặc định (Proactor) in lỗi
 `WinError 10054` và có thể ngừng nhận kết nối khi trình duyệt ngắt request (tắt camera, tải lại trang).
 
-- Upload: `http://127.0.0.1:8000/`
-- Webcam: `http://127.0.0.1:8000/live`
-- Lịch sử: `http://127.0.0.1:8000/history`
-- Trạng thái model: `http://127.0.0.1:8000/health`
+- Upload: `http://127.0.0.1:8001/`
+- Webcam: `http://127.0.0.1:8001/live`
+- History: `http://127.0.0.1:8001/history`
+- Model status: `http://127.0.0.1:8001/health`
+
+### Open the web app and API from a phone on the same Wi-Fi
+
+The web app and API both run on the computer. The phone only opens the app hosted there; it does not need Python or a separate API process. Frontend API calls use the same origin, so CORS configuration is unnecessary.
+
+1. On Windows, run `run_web.bat` to expose the app and API on the LAN. Open the printed IP address in the phone browser (for example, `http://192.168.1.20:8001`). Allow Python through Windows Firewall on a **Private** network if prompted.
+2. Upload, history, statistics, and settings work over HTTP. To use the **phone camera**, run `run_webcam_phone.bat` instead of `run_web.bat`, then open the printed URL `https://<computer-IP>:8001/live`. The browser will warn about the self-signed certificate; proceed to the page and grant camera access. HTTPS is required because browsers allow `getUserMedia` only in a secure context. Do not run both scripts at once because they use port 8001.
+3. Keep the computer and phone on the same Wi-Fi, without guest-network/AP isolation. Use the LAN IP printed by the script, not `127.0.0.1` on the phone. If the IP changes after reconnecting, rerun the HTTPS script to generate a certificate for the new IP.
+
+Requests from the phone, including uploads and `/predict/live`, are processed on the computer using its model/checkpoint, CPU/GPU, history database, and storage. Performance depends on the host computer and local network.
+The app login is disabled when `APP_USER` and `APP_PASSWORD` are empty. Before exposing it to a shared or untrusted Wi-Fi network, set both in `.env` (see `.env.example`) and restart the server.
 
 Web đọc `checkpoints/best.pt` khi khởi động. Sau khi thay checkpoint, cần restart web.
 Kiến trúc và ngưỡng trong checkpoint được ưu tiên so với `configs/default.yaml`.
